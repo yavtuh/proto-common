@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package notification.v1;
+
+option go_package = "github.com/yavtuh/proto-common/api/notification_v1;notification_v1";
+
+service NotificationService {
+  rpc Send(SendRequest) returns (SendResponse);
+
+  rpc SendCustom(CustomNotificationRequest) returns (SendResponse);
+}
+
+message SendRequest {
+  string type = 1;               // email, push, sms и т.д.
+  string recipient = 2;          // email, phone, device token
+  map<string, string> meta = 3;  // template_id, username, verify_url и т.д.
+}
+
+message CustomNotificationRequest {
+  string type = 1;
+  string recipient = 2;
+  string subject = 3;
+  string body = 4;
+}
+
+message SendResponse {
+  string status = 1;             // ok, failed, queued
+  string message_id = 2;         // UUID или ID из Kafka/email API
+}

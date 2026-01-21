@@ -1,0 +1,103 @@
+syntax = "proto3";
+
+package auth_v1;
+
+option go_package = "github.com/yavtuh/proto-common/api/auth_v1;auth_v1";
+
+import "google/protobuf/struct.proto";
+import "google/protobuf/wrappers.proto";
+import "google/protobuf/empty.proto";
+
+service AuthV1 {
+  rpc Login (LoginRequest) returns (LoginResponse);
+  rpc Register (RegisterRequest) returns (RegisterResponse);
+  rpc Logout (LogoutRequest) returns (LogoutResponse);
+  rpc ForgotPassword (ForgotPasswordRequest) returns (ForgotPasswordResponse);
+  rpc PasswordReset (PasswordResetRequest) returns (PasswordResetResponse);
+  rpc EmailVerification (EmailVerificationRequest) returns (EmailVerificationResponse);
+  rpc VerifyToken (VerifyAccessRequest) returns (VerifyAccessResponse);
+  rpc RefreshToken (RefreshTokenRequest) returns (RefreshTokenResponse);
+  rpc WhoAmI (google.protobuf.Empty) returns (WhoAmIResponse);
+}
+
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message LoginResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+  google.protobuf.Struct user = 3;
+}
+
+message RegisterRequest {
+  string name = 1;
+  string email = 2;
+  string phone = 3;
+  string password = 4;
+  string confirm_password = 5;
+  google.protobuf.BoolValue remember = 6;
+}
+
+message RegisterResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+  google.protobuf.Struct user = 3;
+}
+
+message LogoutRequest {
+  string refresh_token = 1;
+}
+
+message LogoutResponse {
+  bool status = 1;
+}
+
+message ForgotPasswordRequest {
+  string hash  = 1;
+  string email = 2;
+  string password = 3;
+  string confirm_password = 4;
+}
+
+message ForgotPasswordResponse {
+  bool status = 1;
+}
+
+message PasswordResetRequest {
+  string email = 1;
+}
+
+message PasswordResetResponse {
+  bool status = 1;
+}
+
+message EmailVerificationRequest {
+  string hash = 1;
+}
+
+message EmailVerificationResponse {
+  bool status = 1;
+}
+
+message VerifyAccessRequest {
+  string access_token = 1;
+}
+
+message VerifyAccessResponse {
+  google.protobuf.Struct user_claims = 1;
+}
+
+message RefreshTokenRequest {
+  string refresh_token = 1;
+}
+
+message RefreshTokenResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+}
+
+message WhoAmIResponse {
+  google.protobuf.Struct user = 1;
+}
